@@ -39,6 +39,12 @@ To build a custom connector for the [Simple Data Pipe](https://github.com/ibm-cd
     weather                weatherinsights   Free           simple-data-pipe   create succeeded
    ````
 
+* `author` Your email address or contact information. 
+* `license` Lawyers, lawyers, layers.
+* `bugs`
+  * `url` Github (or your public) issue tracking system URL. In case users of your connector want to share something with you.
+
+
 An example of a customized `package.json` might look as follows:
 
 ```json
@@ -56,13 +62,13 @@ An example of a customized `package.json` might look as follows:
       "name": "reddit",
       "service_dependencies" : [
                                 {
-                                  "service_name"  : "<bluemix_service_name>",
-                                  "service_plan"  : "<bluemix_service_plan_name>",
-                                  "instance_name" : "<bluemix_service_instance_name>"                               
+                                  "service_name"  : "tone analyzer",
+                                  "service_plan"  : "experimental",
+                                  "instance_name" : "tone analyzer"                               
                                 }
                                ]
     },
-  "author": "somebody@us.ibm.com",
+  "author": "somebody@some.company",
   "license": "Apache-2.0",
   "bugs": { 
     "url" : "https://github.com/ibm-cds-labs/simple-data-pipe-connector-reddit/issues"
@@ -71,11 +77,18 @@ An example of a customized `package.json` might look as follows:
 }
 ```
 
-An example of customized connector `package.json` file can be found [here](https://github.com/ibm-cds-labs/simple-data-pipe-connector-reddit/blob/master/package.json). 
-
+An example of a customized connector `package.json` file can be found [here](https://github.com/ibm-cds-labs/simple-data-pipe-connector-reddit/blob/master/package.json). 
 
 #### Customizing the connector code
-_Add instructions here_
+Refer to [this tutorial](https://developer.ibm.com/clouddataservices/create-your-own-cloud-etl-connector-easy/), outlining how the [SugarCRM connector](https://github.com/ibm-cds-labs/simple-data-pipe-connector-sugarcrm) was implemented.
 
 #### Updating README.md
-_Add instructions here_
+
+The connector's [`README.md`](https://github.com/ibm-cds-labs/simple-data-pipe-connector-template/blob/initial/package.json) main purpose is to guide Simple Data Pipe users through the connector deployment process: 
+ * Verify that the stated pre-requisites can be met.
+ * Deploy the Simple Data Pipe application.
+ * Provision Bluemix services that are required by the connector.
+ * If required, outline how to configure OAuth access in the cloud data source.
+
+You should also provide a short walk-through, summarizing how to use the connector, as shown in [this example]
+(https://github.com/ibm-cds-labs/simple-data-pipe-connector-flightstats)
