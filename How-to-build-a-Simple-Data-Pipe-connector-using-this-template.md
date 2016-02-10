@@ -1,34 +1,35 @@
 ## How to build a Simple Data Pipe connector using this template
 
-You want to build your own custom connector for the Simple Data Pipe? Great! Before you start though, make sure
-nobody has already [done the work for you](https://developer.ibm.com/clouddataservices/simple-data-pipe-connectors/).
+You want to build your own custom connector for the Simple Data Pipe? Great! Before you start, make sure nobody beat you to it, with a look at the [list of existing connectors](https://developer.ibm.com/clouddataservices/simple-data-pipe-connectors/).
+
 To build a custom connector for the [Simple Data Pipe](https://github.com/ibm-cds-labs/simple-data-pipe):
-* Fork (or clone) this repository
-* Customize package.json
-* Customize the connector code
-* Update README.md
+
+1. Fork (or clone) this repository
+2. Customize package.json
+3. Customize the connector code
+4. Update README.md
 
 
 
 #### Customizing package.json
-[`Package.json`](https://github.com/ibm-cds-labs/simple-data-pipe-connector-template/blob/initial/package.json) contains Simple Data Pipe connector specific metadata information that is consumed by the framework. At a minimum, the following properties should be defined:
- * `name` : GitHub repository name. Although not required, we recommend using the `simple-data-pipe-connector-` prefix, followed by the data source name, e.g. `simple-data-pipe-connector-reddit`. (We like it neat!)
+[`Package.json`](https://github.com/ibm-cds-labs/simple-data-pipe-connector-template/blob/initial/package.json) contains Simple Data Pipe-connector-specific metadata information that is consumed by the framework. At a minimum, the following properties should be defined:
+ * `name` : GitHub repository name. We recommend using the `simple-data-pipe-connector-` prefix, followed by the data source name, e.g. `simple-data-pipe-connector-reddit`. (We like it neat!)
  * `version` : Connector version.
  * `description` : Connector description.
  * `repository` 
   * `url` : Github repository URL. This URL is used to link to your repository from various locations. 
- * `pipes-connector-name` : Unique internal connector ID. Although not required, use something descriptive, such as `reddit`.
+ * `pipes-connector-name` : Unique internal connector ID. Use something descriptive, like `reddit`.
 
- > Deprecated. Use `simple-data-pipe.name` instead.
+   > Deprecated. Use `simple-data-pipe.name` instead.
  * `simple-data-pipe`
-  * `name` : Unique internal connector ID. Although not required, use something descriptive, such as `reddit`.
+  * `name` : Unique internal connector ID. Use something descriptive, like `reddit`.
   * `service_dependencies`: If your connector requires additional Bluemix services to be bound to the Simple Data Pipe application you have to declare them. 
 
    * `service_name` The Bluemix service name, as defined.  
    * `service_plan` The Bluemix service plan name, as defined.  
    * `instance_name` The Bluemix service instance name, as defined.  
 
- > To display a list of service instances (and their bindings) in your current Bluemix space, run the `services` Cloud Foundry command:
+    > To display a list of service instances (and their bindings) in your current Bluemix space, run the `services` Cloud Foundry command:
    ````
     $ cf services
     Getting services in org my_org / space my_space as my_email...
@@ -40,12 +41,12 @@ To build a custom connector for the [Simple Data Pipe](https://github.com/ibm-cd
    ````
 
 * `author` Your email address or contact information. 
-* `license` Lawyers, lawyers, layers.
+* `license` Lawyers, lawyers, lawyers.
 * `bugs`
   * `url` Github (or your public) issue tracking system URL. In case users of your connector want to share something with you.
 
 
-An example of a customized `package.json` might look as follows:
+An example of a customized `package.json` might look like this:
 
 ```json
 {
