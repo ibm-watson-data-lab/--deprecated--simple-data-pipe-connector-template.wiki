@@ -1,13 +1,78 @@
 ## How to build a Simple Data Pipe connector using this template
 
+You want to build your own custom connector for the Simple Data Pipe? Great! Before you start though, make sure
+nobody has already [done the work for you](https://developer.ibm.com/clouddataservices/simple-data-pipe-connectors/).
 To build a custom connector for the [Simple Data Pipe](https://github.com/ibm-cds-labs/simple-data-pipe):
-* Fork (or clone this repository)
+* Fork (or clone) this repository
 * Customize package.json
 * Customize the connector code
 * Update README.md
 
+
+
 #### Customizing package.json
-_Add instructions here_
+[`Package.json`](https://github.com/ibm-cds-labs/simple-data-pipe-connector-template/blob/initial/package.json) contains Simple Data Pipe connector specific metadata information that is consumed by the framework. At a minimum, the following properties should be defined:
+ * `name` : GitHub repository name. Although not required, we recommend using the `simple-data-pipe-connector-` prefix, followed by the data source name, e.g. `simple-data-pipe-connector-reddit`. (We like it neat!)
+ * `version` : Connector version.
+ * `description` : Connector description.
+ * `repository` 
+  * `url` : Github repository URL. This URL is used to link to your repository from various locations. 
+ * `pipes-connector-name` : Unique internal connector ID. Although not required, use something descriptive, such as `reddit`.
+
+ > Deprecated. Use `simple-data-pipe.name` instead.
+ * `simple-data-pipe`
+  * `name` : Unique internal connector ID. Although not required, use something descriptive, such as `reddit`.
+  * `service_dependencies`: If your connector requires additional Bluemix services to be bound to the Simple Data Pipe application you have to declare them. 
+
+   * `service_name` The Bluemix service name, as defined.  
+   * `service_plan` The Bluemix service plan name, as defined.  
+   * `instance_name` The Bluemix service instance name, as defined.  
+
+ > To display a list of service instances (and their bindings) in your current Bluemix space, run the `services` Cloud Foundry command:
+   ````
+    $ cf services
+    Getting services in org my_org / space my_space as my_email...
+    OK
+    name                   service           plan           bound apps         last operation
+    sdp-cloudant-service   cloudantNoSQLDB   Shared         simple-data-pipe   create succeeded
+    tone analyzer          tone_analyzer     experimental   simple-data-pipe   create succeeded
+    weather                weatherinsights   Free           simple-data-pipe   create succeeded
+   ````
+
+An example of a customized `package.json` might look as follows:
+
+```json
+{
+  "name": "simple-data-pipe-connector-reddit",
+  "version": "0.1.0",
+  "description": "Reddit.com Simple Data Pipe connector",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ibm-cds-labs/simple-data-pipe-connector-reddit"
+  },
+  "pipes-connector-name": "reddit",
+  "simple-data-pipe" :
+    {
+      "name": "reddit",
+      "service_dependencies" : [
+                                {
+                                  "service_name"  : "<bluemix_service_name>",
+                                  "service_plan"  : "<bluemix_service_plan_name>",
+                                  "instance_name" : "<bluemix_service_instance_name>"                               
+                                }
+                               ]
+    },
+  "author": "somebody@us.ibm.com",
+  "license": "Apache-2.0",
+  "bugs": { 
+    "url" : "https://github.com/ibm-cds-labs/simple-data-pipe-connector-reddit/issues"
+  },
+  ...
+}
+```
+
+An example of customized connector `package.json` file can be found [here](https://github.com/ibm-cds-labs/simple-data-pipe-connector-reddit/blob/master/package.json). 
+
 
 #### Customizing the connector code
 _Add instructions here_
