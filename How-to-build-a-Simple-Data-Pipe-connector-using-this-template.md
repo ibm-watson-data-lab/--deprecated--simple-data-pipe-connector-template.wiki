@@ -20,10 +20,7 @@ This repository is a connector template that helps you get started fast. To buil
  * `description` : Connector description.
  * `repository` 
   * `url` : Github repository URL. This URL is used to link to your repository from various locations. 
- * `pipes-connector-name` : Unique internal connector ID. Use something descriptive, like `reddit`.
-
-   > Deprecated. Use `simple-data-pipe.name` instead.
- * `simple-data-pipe`
+ * `simple_data_pipe`
   * `name` : Unique internal connector ID. Use something descriptive, like `reddit`.
   * `service_dependencies`: If your connector requires additional Bluemix services to be bound to the Simple Data Pipe application you have to declare them. 
 
@@ -59,8 +56,7 @@ An example of a customized `package.json` might look like this:
     "type": "git",
     "url": "https://github.com/ibm-cds-labs/simple-data-pipe-connector-reddit"
   },
-  "pipes-connector-name": "reddit",
-  "simple-data-pipe" :
+  "simple_data_pipe" :
     {
       "name": "reddit",
       "service_dependencies" : [
