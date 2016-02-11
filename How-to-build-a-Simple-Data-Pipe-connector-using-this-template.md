@@ -1,8 +1,10 @@
 ## How to build a Simple Data Pipe connector using this template
 
-You want to build your own custom connector for the Simple Data Pipe? Great! Before you start, make sure nobody beat you to it, with a look at the [list of existing connectors](https://developer.ibm.com/clouddataservices/simple-data-pipe-connectors/).
+You want to build your own custom connector for the [Simple Data Pipe](https://github.com/ibm-cds-labs/simple-data-pipe)? Great!
 
-To build a custom connector for the [Simple Data Pipe](https://github.com/ibm-cds-labs/simple-data-pipe):
+>_**Tip:** Before you start, make sure nobody beat you to it, with a look at the [list of existing connectors](https://developer.ibm.com/clouddataservices/simple-data-pipe-connectors/)._
+
+This repository is a connector template that helps you get started fast. To build a custom connector:
 
 1. Fork (or clone) this repository
 2. Customize package.json
