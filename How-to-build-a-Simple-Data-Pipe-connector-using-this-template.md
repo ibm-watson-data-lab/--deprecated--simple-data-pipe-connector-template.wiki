@@ -22,11 +22,12 @@ This repository is a connector template that helps you get started fast. To buil
   * `url` : Github repository URL. This URL is used to link to your repository from various locations. 
  * `simple_data_pipe`
   * `name` : Unique internal connector ID. Use something descriptive, like `reddit`.
-  * `service_dependencies`: If your connector requires additional Bluemix services to be bound to the Simple Data Pipe application you have to declare them. 
+  * `service_dependencies`: If your connector requires additional Bluemix services to be bound to the Simple Data Pipe application you have to declare them. A connector is not loaded if one or more declared dependency is not met.
 
-   * `service_name` The Bluemix service name, as defined.  
-   * `service_plan` The Bluemix service plan name, as defined.  
-   * `instance_name` The Bluemix service instance name, as defined.  
+    * `service_name` The Bluemix service name, as defined.  
+    * `service_plan` The Bluemix service plan name, as defined.  
+    * `instance_name` The Bluemix service instance name, as defined. 
+    * `vcap_env_service_alias` By default Bluemix service bindings are looked up in `VCAP_SERVICES` using  the value of the `instance_name` property. To allow for the binding of a service instance with an arbitrary name, define property `vcap_env_service_alias` and provide the name of an environment variable as the value. Refer to the [Reddit](https://github.com/ibm-cds-labs/simple-data-pipe-connector-reddit) connector for an example.
 
     > To display a list of service instances (and their bindings) in your current Bluemix space, run the `services` Cloud Foundry command:
    ````
