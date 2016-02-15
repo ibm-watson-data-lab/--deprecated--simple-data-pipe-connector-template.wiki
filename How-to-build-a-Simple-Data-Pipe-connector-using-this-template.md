@@ -36,7 +36,7 @@ This repository is a connector template that helps you get started fast. To buil
     OK
     name                   service           plan           bound apps         last operation
     sdp-cloudant-service   cloudantNoSQLDB   Shared         simple-data-pipe   create succeeded
-    tone analyzer          tone_analyzer     experimental   simple-data-pipe   create succeeded
+    tone analyzer          tone_analyzer     beta           simple-data-pipe   create succeeded
     weather                weatherinsights   Free           simple-data-pipe   create succeeded
    ````
 
@@ -63,7 +63,7 @@ An example of a customized `package.json` might look like this:
       "service_dependencies" : [
                                 {
                                   "service_name"  : "tone analyzer",
-                                  "service_plan"  : "experimental",
+                                  "service_plan"  : "beta",
                                   "instance_name" : "tone analyzer"                               
                                 }
                                ]
