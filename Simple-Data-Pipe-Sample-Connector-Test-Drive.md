@@ -18,25 +18,25 @@ To run a data pipe using the sample connector:
 
 1. Launch your Simple Data Pipe app.
 2. Click __Create a New Pipe__.
-3. Under **Type**, choose __Sample data source__ .
+3. Under **Type**, choose __Sample data source__.
 4. Name the data pipe.
 5. In the **Connect to Sample data source via OAuth** screen, enter any random string of letters in _consumer key_ and _consumer secret_. 
 
  > To keep things simple, this connector uses the Simple Data Pipe's default oAuth client implementation that doesn't do anything, eliminating the need for you to configure an external data source for demonstration purposes.
 
-6. Connect to the sample data source and advance to the next step, **Filter data**, where you select the data to be loaded (choose either **All Tables** or **demotable** ).
+6. Connect to the sample data source and advance to the next step, **Filter data**, where you select the data to be loaded. Choose **All data sets** to load all data or either **sample data set 1** or  **sample data set 2** to load a subset of the data.
 7. Advance to the next screen, **Schedule**, and click **Skip** (or you can optionally schedule a data pipe run).
 8. On the **Activity** screen, click **Run Now**. 
 9. When the run finishes, click **View details**.
 
-   You should see 3 records. Here you can also see the status of current or past data pipe runs.
+   The number of records depends on the selected data source. Here you can also see the status of current or past data pipe runs.
 
 
 ### Explore the data pipe run results
 
 After the data has landed in Cloudant, you can sample it using the Cloudant web console, move it to another data store, (like dashDB), or process it using your favorite applications. 
 
-1. On the Activity screen, locate your run and click its _Details_ link, then click the table name, like **demotable** to review the data in the Cloudant staging database.
+1. On the Activity screen, locate your run and click its _Details_ link, then click the table name, like **sample data set 1** to review the data in the Cloudant staging database.
 2. If prompted by Cloudant to authenticate, enter the password for the displayed user, which you can find under your Cloudant Service tile in Bluemix. 
 
    When a Cloudant service instance is bound to an application in Bluemix the default admin user credentials are stored in the VCAP_SERVICES environment variable (to make them programmatically available to the application). 
