@@ -29,7 +29,7 @@ To run a data pipe using the sample connector:
 8. On the **Activity** screen, click **Run Now**. 
 9. When the run finishes, click **View details**.
 
-   The number of records depends on the selected data source. Here you can also see the status of current or past data pipe runs.
+   The number of records stored depends on the selected data set: *7*, *3* or *4* if you've loaded _all data sets_, _data set 1_ or _data set 2_, respectively. Here you can also see the status of current or past data pipe runs.
 
 
 ### Explore the data pipe run results
