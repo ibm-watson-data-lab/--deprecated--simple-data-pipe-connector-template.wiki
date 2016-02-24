@@ -2,10 +2,10 @@ The two starter templates ([basic version](https://github.com/ibm-cds-labs/simpl
 
 ### Deploy and install the sample connector(s)
 
-First, get the app and sample connector working:
+First, get the app and sample connector(s) working:
 
 1. [Deploy the Simple Data Pipe to Bluemix](https://github.com/ibm-cds-labs/simple-data-pipe)
-2. [Install the appropriate sample connector](https://github.com/ibm-cds-labs/simple-data-pipe/wiki/Installing-a-Simple-Data-Pipe-Connector)
+2. [Install one sample connector (or both)](https://github.com/ibm-cds-labs/simple-data-pipe/wiki/Installing-a-Simple-Data-Pipe-Connector) following the README instructions.
 
 ### Run a data pipe
 
