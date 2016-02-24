@@ -9,6 +9,7 @@ Get started by choosing which node.js starter code to use. The Simple Data Pipe 
 * If your connector does require access to any additional Bluemix services, such as Watson Tone Analyzer or Insights for Weather, download the starter code at https://github.com/ibm-cds-labs/simple-data-pipe-connector-template-with-service-dependency.
 
 To build your own connector 
+
 1. Customize package.json (the connector metadata file)
 2. Implement the connector logic
 3. Update README.md (by adding connector specific quick start information)
@@ -62,9 +63,10 @@ An example of a customized `package.json` might look like this:
       "name": "reddit",
       "service_dependencies" : [
                                 {
-                                  "service_name"  : "tone analyzer",
-                                  "service_plan"  : "beta",
-                                  "instance_name" : "tone analyzer"                               
+                                 "service_name"  : "tone_analyzer",
+                                 "service_plan"  : "beta",
+                                 "instance_name" : "tone analyzer",
+                                 "vcap_env_service_alias" : "WATSON_TONE_ANALYZER"                              
                                 }
                                ]
     },
@@ -73,22 +75,19 @@ An example of a customized `package.json` might look like this:
   "bugs": { 
     "url" : "https://github.com/ibm-cds-labs/simple-data-pipe-connector-reddit/issues"
   },
-  ...
+  "...": "..."
 }
 ```
-
-An example of a customized connector `package.json` file can be found [here](https://github.com/ibm-cds-labs/simple-data-pipe-connector-reddit/blob/master/package.json). 
 
 #### Customizing the connector code
 Refer to [this tutorial](https://developer.ibm.com/clouddataservices/create-your-own-cloud-etl-connector-easy/), outlining how the [SugarCRM connector](https://github.com/ibm-cds-labs/simple-data-pipe-connector-sugarcrm) was implemented.
 
 #### Updating README.md
 
-The connector's [`README.md`](https://github.com/ibm-cds-labs/simple-data-pipe-connector-template/blob/initial/package.json) main purpose is to guide Simple Data Pipe users through the connector deployment process: 
+The connector's [`README.md`] main purpose is to guide Simple Data Pipe users through the connector deployment process: 
  * Verify that the stated pre-requisites can be met.
  * Deploy the Simple Data Pipe application.
  * Provision Bluemix services that are required by the connector.
  * If required, outline how to configure OAuth access in the cloud data source.
 
-You should also provide a short walk-through, summarizing how to use the connector, as shown in [this example]
-(https://github.com/ibm-cds-labs/simple-data-pipe-connector-flightstats).
+The starter code contains README.md files that you can customize as needed.
