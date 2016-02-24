@@ -1,20 +1,20 @@
-## How to build a Simple Data Pipe connector using this template
+## How to build a Simple Data Pipe connector using starter code
 
 You want to build your own custom connector for the [Simple Data Pipe](https://github.com/ibm-cds-labs/simple-data-pipe)? Great!
 
 >_**Tip:** Before you start, make sure nobody beat you to it, with a look at the [list of existing connectors](https://developer.ibm.com/clouddataservices/simple-data-pipe-connectors/)._
 
-This repository is a connector template that helps you get started fast. To build a custom connector:
+Get started by choosing which node.js starter code to use. The Simple Data Pipe application framework provides access to the Cloudant database that hosts the metadata repository and the staging databases that hold the loaded data.
+* If your connector does not require access to any [additional Bluemix services](https://console.ng.bluemix.net/catalog/), such as _Watson Tone Analyzer_ or _Weather Insights_, download the starter code at https://github.com/ibm-cds-labs/simple-data-pipe-connector-template. 
+* If your connector does require access to any additional Bluemix services, such as Watson Tone Analyzer or Insights for Weather, download the starter code at https://github.com/ibm-cds-labs/simple-data-pipe-connector-template-with-service-dependency.
 
-1. Fork (or clone) this repository
-2. Customize package.json
-3. Customize the connector code
-4. Update README.md
-
-
+To build your own connector 
+1. Customize package.json (the connector metadata file)
+2. Implement the connector logic
+3. Update README.md (by adding connector specific quick start information)
 
 #### Customizing package.json
-[`Package.json`](https://github.com/ibm-cds-labs/simple-data-pipe-connector-template/blob/initial/package.json) contains Simple Data Pipe-connector-specific metadata information that is consumed by the framework. At a minimum, the following properties should be defined:
+To identify a module as a connector and understand its dependencies, the Simple Data Pipe application parses your `package.json` file. At a minimum, the following properties have to be defined:
  * `name` : GitHub repository name. We recommend using the `simple-data-pipe-connector-` prefix, followed by the data source name, e.g. `simple-data-pipe-connector-reddit`. (We like it neat!)
  * `version` : Connector version.
  * `description` : Connector description.
@@ -22,12 +22,12 @@ This repository is a connector template that helps you get started fast. To buil
   * `url` : Github repository URL. This URL is used to link to your repository from various locations. 
  * `simple_data_pipe`
   * `name` : Unique internal connector ID. Use something descriptive, like `reddit`.
-  * `service_dependencies`: If your connector requires additional Bluemix services to be bound to the Simple Data Pipe application you have to declare them. A connector is not loaded if one or more declared dependency is not met.
+  * `service_dependencies`: If your connector requires additional Bluemix services to be bound to the Simple Data Pipe application you have to declare them. A connector is not loaded if one or more declared dependency is not met. If you've downloaded the [extended starter code](https://github.com/ibm-cds-labs/simple-data-pipe-connector-template-with-service-dependency), an example service dependency is already defined, which you can modify as needed.
 
     * `service_name` The Bluemix service name, as defined.  
     * `service_plan` The Bluemix service plan name, as defined.  
     * `instance_name` The Bluemix service instance name, as defined. 
-    * `vcap_env_service_alias` By default Bluemix service bindings are looked up in `VCAP_SERVICES` using  the value of the `instance_name` property. To allow for the binding of a service instance with an arbitrary name, define property `vcap_env_service_alias` and provide the name of an environment variable as the value. Refer to the [Reddit](https://github.com/ibm-cds-labs/simple-data-pipe-connector-reddit) connector for an example.
+    * `vcap_env_service_alias` By default Bluemix service bindings are looked up in `VCAP_SERVICES` using  the value of the `instance_name` property. To allow for the binding of a service instance with an arbitrary name, define property `vcap_env_service_alias` and provide the name of an environment variable as the value. Refer to the [extended starter code](https://github.com/ibm-cds-labs/simple-data-pipe-connector-template-with-service-dependency/blob/master/package.json) for an example.
 
     > To display a list of service instances (and their bindings) in your current Bluemix space, run the `services` Cloud Foundry command:
    ````
