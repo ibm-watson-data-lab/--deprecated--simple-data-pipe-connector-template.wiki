@@ -84,7 +84,7 @@ Refer to [this tutorial](https://developer.ibm.com/clouddataservices/create-your
 
 #### Updating README.md
 
-The connector's [`README.md`] main purpose is to guide Simple Data Pipe users through the connector deployment process: 
+The connector's `README.md` main purpose is to guide Simple Data Pipe users through the connector deployment process: 
  * Verify that the stated pre-requisites can be met.
  * Deploy the Simple Data Pipe application.
  * Provision Bluemix services that are required by the connector.
